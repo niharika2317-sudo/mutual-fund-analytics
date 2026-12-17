@@ -17,21 +17,42 @@ print(df.shape)
 print("\n2. COLUMN NAMES")
 print(df.columns.tolist())
 
-print("\n3. UNIQUE FUND HOUSES")
+print("\n3. REQUIRED FIELD EXPLORATION")
+
+for column in df.columns:
+    column_name = column.lower().replace("_", " ").strip()
+
+    if "fund house" in column_name or "amc" in column_name:
+        print("\nFUND HOUSES:")
+        print(df[column].dropna().unique())
+
+    elif "sub categor" in column_name:
+        print("\nSUB-CATEGORIES:")
+        print(df[column].dropna().unique())
+
+    elif "categor" in column_name:
+        print("\nCATEGORIES:")
+        print(df[column].dropna().unique())
+
+    elif "risk" in column_name:
+        print("\nRISK GRADES:")
+        print(df[column].dropna().unique())
+
+print("\n4. UNIQUE FUND HOUSES")
 for value in df.iloc[:, 0].dropna().unique():
     print(value)
 
-print("\n4. UNIQUE VALUES IN EACH COLUMN")
+print("\n5. UNIQUE VALUES IN EACH COLUMN")
 for column in df.columns:
     print(f"\n{column}:")
     print("Unique count:", df[column].nunique())
     if df[column].nunique() <= 30:
         print(df[column].dropna().unique())
 
-print("\n5. MISSING VALUES")
+print("\n6. MISSING VALUES")
 print(df.isnull().sum())
 
-print("\n6. DUPLICATE ROWS")
+print("\n7. DUPLICATE ROWS")
 print(df.duplicated().sum())
 
 print("\nEXPLORATION COMPLETED")
